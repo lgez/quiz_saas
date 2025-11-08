@@ -14,7 +14,8 @@ class Quiz(db.Model):
     created_at = db.Column(db.DateTime, default=datetime.utcnow)
 
     questions = db.relationship("Question", backref="quiz", cascade="all, delete-orphan")
-    submissions = db.relationship("Submission", backref="quiz", lazy=True)
+    submissions = db.relationship("Submission", backref="quiz", lazy=True, cascade="all, delete-orphan")
+
 
 class Question(db.Model):
     __tablename__ = "questions"
@@ -35,3 +36,4 @@ class Option(db.Model):
     question_id = db.Column(db.Integer, db.ForeignKey("questions.id"))
     option_text = db.Column(db.String(255), nullable=False)
     is_correct = db.Column(db.Boolean, default=False)
+    answers = db.relationship("Answer", backref="option", cascade="all, delete-orphan")

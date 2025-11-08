@@ -213,3 +213,32 @@ def publish_quiz(quiz_id):
     db.session.commit()
 
     return jsonify({"message": "Quiz published"})
+
+
+@quiz_bp.route("/<int:quiz_id>", methods=["DELETE"])
+@jwt_required()
+def delete_quiz(quiz_id):
+    current_user_id = int(get_jwt_identity())
+    user = User.query.get(current_user_id)
+
+    if not user:
+        return jsonify({"error": "User not found"}), 404
+
+    if user.role != "teacher":
+        return jsonify({"error": "Only teachers can delete quizzes"}), 403
+
+    quiz = Quiz.query.get(quiz_id)
+    if not quiz:
+        return jsonify({"error": "Quiz not found"}), 404
+
+    # Make sure the teacher owns the quiz
+    if quiz.teacher_id != user.id:
+        return jsonify({"error": "You can only delete your own quizzes"}), 403
+
+
+
+    db.session.delete(quiz)
+    db.session.commit()
+
+    return jsonify({"message": "Quiz deleted successfully"}), 200
+
