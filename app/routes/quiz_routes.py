@@ -242,3 +242,4 @@ def delete_quiz(quiz_id):
 
     return jsonify({"message": "Quiz deleted successfully"}), 200
 
+
