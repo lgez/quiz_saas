@@ -55,7 +55,7 @@ def get_quiz_details(quiz_id):
     if user.role == "teacher" and quiz.teacher_id != user.id:
         return jsonify({"error": "Unauthorized access"}), 403
 
-    # Proceed with response only if access is allowed
+
     questions_data = []
     for question in quiz.questions:
         questions_data.append({
@@ -231,7 +231,6 @@ def delete_quiz(quiz_id):
     if not quiz:
         return jsonify({"error": "Quiz not found"}), 404
 
-    # Make sure the teacher owns the quiz
     if quiz.teacher_id != user.id:
         return jsonify({"error": "You can only delete your own quizzes"}), 403
 

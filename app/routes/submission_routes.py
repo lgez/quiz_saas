@@ -24,7 +24,7 @@ def submit_quiz():
 
     data = request.get_json()
     quiz_id = data.get("quiz_id")
-    answers = data.get("answers", [])  # [{"question_id":1, "option_id":3}, ...]
+    answers = data.get("answers", [])
 
     quiz = Quiz.query.get(quiz_id)
     if not quiz:

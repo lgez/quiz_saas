@@ -51,7 +51,7 @@ def login():
     if not user or not user.check_password(password):
         return jsonify({"error": "Invalid credentials"}), 401
 
-    # ✅ FIXED: identity must be a string or int
+
     token = create_access_token(
         identity=str(user.id),
         expires_delta=timedelta(hours=1)  # optional: 1-hour token
@@ -74,8 +74,8 @@ def login():
 @auth_bp.route("/me", methods=["GET"])
 @jwt_required()
 def get_profile():
-    current_user_id = get_jwt_identity()  # this returns the ID (as str)
-    user = User.query.get(int(current_user_id))  # convert to int for query
+    current_user_id = get_jwt_identity()
+    user = User.query.get(int(current_user_id))
 
     if not user:
         return jsonify({"error": "User not found"}), 404
